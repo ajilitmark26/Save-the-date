@@ -309,7 +309,7 @@ const EVENT = {
   /* ---- load the card picture first so the reveal is smooth ---- */
   const mobileBackground = window.matchMedia("(max-width: 600px)").matches;
   const src = mobileBackground
-    ? "Card background - purple roses mobile.png?v=2"
+    ? "Card background - purple roses mobile.png"
     : "Card background - purple roses with rings - 1192x896.png";
   let ready = false;
   const go = () => { if (!ready){ ready = true; seal.disabled = false; } };
