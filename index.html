@@ -198,6 +198,13 @@ const EVENT = {
   .wrap.done{inset:0;left:0;top:0;width:100vw;height:100svh}
   .wrap.done .scene{inset:0;width:100%;height:100%;aspect-ratio:auto}
   .wrap.done .card{left:0;top:0;width:100%;height:100%;border-radius:0;box-shadow:none}
+  @media (orientation:portrait){
+    .wrap:not(.done),.wrap.done{inset:auto;left:0;top:50%;width:100vw;height:75.17vw;transform:translateY(-50%)}
+    .wrap:not(.done) .scene,.wrap.done .scene{inset:0;width:100%;height:100%;aspect-ratio:auto}
+    .wrap:not(.done) .card{left:4%;top:4%;width:92%;height:92%;--u:calc(min(2.05cqw,1cqh)*var(--k,1))}
+    .wrap.done .card{left:0;top:0;width:100%;height:100%;--u:calc(min(2.05cqw,1cqh)*var(--k,1))}
+    .wrap:not(.done) .words,.wrap.done .words{inset:11% 9% 6%;z-index:1}
+  }
   .extras{position:fixed;left:0;right:0;bottom:calc(var(--m) + 14px + env(safe-area-inset-bottom,0px));margin:0 auto;z-index:3;width:min(calc(var(--cw) - 24px),max(480px,calc(var(--cw)*.8)))}
   button.music{top:calc((100vh - var(--ch))/2 + 10px);right:calc((100vw - var(--cw))/2 + 10px);bottom:auto}
   @supports (height:100svh){button.music{top:calc((100svh - var(--ch))/2 + 10px)}}
@@ -487,6 +494,12 @@ const EVENT = {
   const words = document.querySelector(".words");
   function fitWords(){
     const ex = $("extras");
+    if (matchMedia("(orientation:portrait)").matches){
+      card.style.setProperty("--k",1);
+      words.style.removeProperty("bottom");
+      ex.style.removeProperty("bottom");
+      return;
+    }
     card.style.setProperty("--k", 1);
     for (let k = 0; k < 4; k++){                       // settle: equal gaps above, between and below
       const w = wrap.getBoundingClientRect(), x = ex.getBoundingClientRect();   // the card's final size = wrap
