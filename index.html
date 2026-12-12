@@ -144,6 +144,14 @@ const EVENT = {
   .btn:active{transform:scale(.97)}
   .btn svg{width:16px;height:16px;fill:currentColor}
   .btn-solid{background:var(--names);color:#fff;box-shadow:0 6px 16px rgba(94,47,140,.28)}
+  .reserve-dialog{width:min(420px,calc(100% - 40px));padding:30px;border:1px solid rgba(94,47,140,.22);border-radius:18px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 18px 55px rgba(40,30,20,.25);font-family:'Cormorant Garamond',Georgia,serif}
+  .reserve-dialog::backdrop{background:rgba(38,25,48,.58);backdrop-filter:blur(3px)}
+  .reserve-dialog h2{margin:0 0 12px;color:var(--names);font-size:30px;font-weight:600}
+  .reserve-dialog p{margin:0 0 22px;font-size:20px;line-height:1.4}
+  .reserve-dialog-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .reserve-dialog-actions a,.reserve-dialog-actions button{min-height:44px;padding:10px 18px;border:0;border-radius:24px;font:600 14px 'Cormorant Garamond',Georgia,serif;letter-spacing:.08em;text-decoration:none;cursor:pointer}
+  .reserve-dialog-actions a{background:var(--names);color:#fff}
+  .reserve-dialog-actions button{background:#f3f1ed;color:var(--ink)}
   .site{font-style:italic;font-size:16px;color:#7a6a5c;margin-top:10px;letter-spacing:.03em}
   /* ---------------- ONE FULL-SCREEN DISPLAY ---------------- */
   html,body{height:100%;overflow:hidden}
@@ -299,6 +307,15 @@ const EVENT = {
     <a class="btn btn-solid" id="reserveBtn" href="https://theknot.com/markandemerdine" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Kindly Reserve</a>
   </div>
 </div>
+
+<dialog class="reserve-dialog" id="reserveDialog" aria-labelledby="reserveDialogTitle" aria-describedby="reserveDialogMessage">
+  <h2 id="reserveDialogTitle">Kindly Reserve</h2>
+  <p id="reserveDialogMessage">Please complete your reservation by January 15, 2027.</p>
+  <div class="reserve-dialog-actions">
+    <a id="reserveContinue" href="https://theknot.com/markandemerdine" rel="noopener">Continue to RSVP</a>
+    <button id="reserveDismiss" type="button">Not now</button>
+  </div>
+</dialog>
 
 <button class="music muted" id="musicBtn" aria-label="Play or pause music">
   <svg class="on" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
@@ -525,6 +542,12 @@ const EVENT = {
 
   /* ---- reserve link ---- */
   $("reserveBtn").href = EVENT.reserveUrl;
+  $("reserveContinue").href = EVENT.reserveUrl;
+  $("reserveBtn").addEventListener("click", event => {
+    event.preventDefault();
+    $("reserveDialog").showModal();
+  });
+  $("reserveDismiss").addEventListener("click", () => $("reserveDialog").close());
 
   /* ---- gentle falling petals ---- */
   const cv = $("petals"), ctx = cv.getContext("2d");
