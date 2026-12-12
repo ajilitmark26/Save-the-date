@@ -307,12 +307,19 @@ const EVENT = {
   const scene = $("scene"), wrap = $("wrap"), card = $("card"), seal = $("seal");
 
   /* ---- load the card picture first so the reveal is smooth ---- */
-  const src = "Card background - purple roses with rings - 1192x896.png";
+  const mobileBackground = window.matchMedia("(max-width: 600px)").matches;
+  const src = mobileBackground
+    ? "Card background - purple roses mobile.png"
+    : "Card background - purple roses with rings - 1192x896.png";
   let ready = false;
   const go = () => { if (!ready){ ready = true; seal.disabled = false; } };
   const img = new Image();
   img.onload = () => {
-    const apply = () => { card.style.backgroundImage = 'url("' + src + '")'; card.style.backgroundSize = "100% 100%"; go(); };
+    const apply = () => {
+      card.style.backgroundImage = 'url("' + src + '")';
+      card.style.backgroundSize = "100% 100%";
+      go();
+    };
     img.decode ? img.decode().then(apply, apply) : apply();
   };
   img.onerror = go;
