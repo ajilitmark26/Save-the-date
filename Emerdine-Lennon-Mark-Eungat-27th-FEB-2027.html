@@ -7,7 +7,7 @@
 <title>Emerdine-Lennon &amp; Mark-Eungat:27th FEB,2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
 <script>
 /* ==========================================================================
@@ -37,7 +37,7 @@ const SONG = {
 /* Countdown target (Eastern Time) and the reserve link */
 const EVENT = {
   countdownTo: "2027-02-27T00:00:00-05:00",   // change the time if you like, e.g. T16:00:00-05:00
-  reserveUrl: "https://theknot.com/markandemerdine"
+  reserveUrl: "http://theknot.com/emerdine-lennon-and-mark-elungat-feb-2027"
 };
 </script>
 
@@ -81,7 +81,7 @@ const EVENT = {
   .seal{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);z-index:5;width:clamp(64px,16%,96px);aspect-ratio:1;border-radius:50%;
     background:radial-gradient(circle at 35% 30%,#9b72cf,var(--wax) 45%,var(--wax-2));
     box-shadow:0 5px 12px rgba(0,0,0,.3),inset 0 0 0 5px rgba(255,255,255,.08),inset 0 0 0 7px rgba(0,0,0,.12);
-    display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:clamp(20px,4.6vw,30px);color:#f6e7d6;
+    display:flex;align-items:center;justify-content:center;white-space:nowrap;letter-spacing:-.04em;font-family:'Charm',cursive;font-size:clamp(11px,1.8vw,14px);font-weight:400;line-height:1;color:#f6e7d6;text-shadow:0 1px 1px rgba(60,40,20,.18);
     transition:transform .5s ease,opacity .5s ease;animation:bob 2.6s ease-in-out infinite}
   .seal::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid rgba(94,47,140,.45);animation:ring 2.2s ease-out infinite}
   .seal[disabled]{cursor:default}
@@ -291,7 +291,7 @@ const EVENT = {
 
     <div class="env-front"></div>
     <div class="env-flap"></div>
-    <button class="seal" id="seal" aria-label="Open the envelope" disabled>E&amp;M</button>
+    <button class="seal" id="seal" aria-label="Open the envelope" disabled>E &#9829; M</button>
   </div>
   <p class="hint">Tap the seal to open</p>
 </div>
@@ -304,15 +304,15 @@ const EVENT = {
     <div class="cd"><b id="cdS">--</b><span>Secs</span></div>
   </div>
   <div class="btns">
-    <a class="btn btn-solid" id="reserveBtn" href="https://theknot.com/markandemerdine" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Kindly Reserve</a>
+    <a class="btn btn-solid" id="reserveBtn" href="http://theknot.com/emerdine-lennon-and-mark-elungat-feb-2027" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Kindly Reserve</a>
   </div>
 </div>
 
 <dialog class="reserve-dialog" id="reserveDialog" aria-labelledby="reserveDialogTitle" aria-describedby="reserveDialogMessage">
   <h2 id="reserveDialogTitle">Kindly Reserve</h2>
-  <p id="reserveDialogMessage">Please complete your reservation by January 15, 2027.</p>
+  <p id="reserveDialogMessage">Please enter your first and last name.</p>
   <div class="reserve-dialog-actions">
-    <a id="reserveContinue" href="https://theknot.com/markandemerdine" rel="noopener">Continue to RSVP</a>
+    <a id="reserveContinue" href="http://theknot.com/emerdine-lennon-and-mark-elungat-feb-2027" rel="noopener">Continue to RSVP</a>
     <button id="reserveDismiss" type="button">Not now</button>
   </div>
 </dialog>
@@ -543,8 +543,10 @@ const EVENT = {
   /* ---- reserve link ---- */
   $("reserveBtn").href = EVENT.reserveUrl;
   $("reserveContinue").href = EVENT.reserveUrl;
+  $("reserveDialogMessage").textContent = "Please enter your first and last name.";
   $("reserveBtn").addEventListener("click", event => {
     event.preventDefault();
+    $("reserveDialogMessage").textContent = "Please enter your first and last name.";
     $("reserveDialog").showModal();
   });
   $("reserveDismiss").addEventListener("click", () => $("reserveDialog").close());
