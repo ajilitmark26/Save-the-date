@@ -144,6 +144,10 @@ const EVENT = {
   .btn:active{transform:scale(.97)}
   .btn svg{width:16px;height:16px;fill:currentColor}
   .btn-solid{background:var(--names);color:#fff;box-shadow:0 6px 16px rgba(94,47,140,.28)}
+  .reserve-heart{position:relative;width:160px;height:145px;padding:0;border:0;border-radius:0;background:transparent;color:#cba85a;box-shadow:none;text-transform:none;overflow:visible;filter:drop-shadow(0 8px 12px rgba(94,47,140,.22));transition:transform .15s ease,filter .15s ease}
+  .reserve-heart:hover{transform:translateY(-3px) scale(1.02);filter:drop-shadow(0 11px 15px rgba(94,47,140,.28))}
+  .reserve-heart .heart-shape{position:absolute;inset:0;width:160px;height:145px;fill:var(--names)}
+  .reserve-heart .heart-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:10px;font-family:'Charm','Great Vibes',cursive;font-size:25px;font-weight:400;letter-spacing:.08em;color:#d8b968;text-shadow:0 1px 2px rgba(45,28,10,.35)}
   .reserve-dialog{width:min(420px,calc(100% - 40px));padding:30px;border:1px solid rgba(94,47,140,.22);border-radius:18px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 18px 55px rgba(40,30,20,.25);font-family:'Cormorant Garamond',Georgia,serif}
   .reserve-dialog::backdrop{background:rgba(38,25,48,.58);backdrop-filter:blur(3px)}
   .reserve-dialog h2{margin:0 0 12px;color:var(--names);font-size:30px;font-weight:600}
@@ -304,7 +308,7 @@ const EVENT = {
     <div class="cd"><b id="cdS">--</b><span>Secs</span></div>
   </div>
   <div class="btns">
-    <a class="btn btn-solid" id="reserveBtn" href="http://theknot.com/emerdine-lennon-and-mark-elungat-feb-2027" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Kindly Reserve</a>
+    <a class="btn reserve-heart" id="reserveBtn" href="http://theknot.com/emerdine-lennon-and-mark-elungat-feb-2027" rel="noopener" aria-label="RSVP for Emerdine and Mark"><svg class="heart-shape" viewBox="0 0 160 145" aria-hidden="true"><path d="M80 134C67 122 19 87 10 51C2 19 31 5 53 13C68 18 77 31 80 40C83 31 92 18 107 13C129 5 158 19 150 51C141 87 93 122 80 134Z"/></svg><span class="heart-text">E &amp; M</span></a>
   </div>
 </div>
 
